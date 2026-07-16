@@ -9,10 +9,18 @@ class MainApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
+    // Quitamos el 'const' de aquí para que nos deje usar la función del botón
+    return MaterialApp(
       home: Scaffold(
         body: Center(
-          child: Text('Hello World!'),
+          child: TextButton(
+            // 1. En lugar de 'onPressed', ponemos una función vacía () {}
+            onPressed: () {
+              print('¡Presionado!');
+            }, 
+            // 2. En lugar de 'child', ponemos el widget de texto real
+            child: const Text('Primera pantalla'), 
+          ),
         ),
       ),
     );
